@@ -7,8 +7,10 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithColumnFormatting;
+use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 
-class PasienExport implements FromCollection, WithHeadings, WithMapping, ShouldAutoSize
+class PasienExport implements FromCollection, WithHeadings, WithMapping, ShouldAutoSize, WithColumnFormatting
 {
     public function collection()
     {
@@ -29,10 +31,17 @@ class PasienExport implements FromCollection, WithHeadings, WithMapping, ShouldA
             $no,
             $pasien->nama,
             $pasien->email,
-            "'" . $pasien->no_ktp,
+            $pasien->no_ktp,
             $pasien->no_hp,
             $pasien->alamat,
             $pasien->no_rm,
+        ];
+    }
+
+    public function columnFormats(): array
+    {
+        return [
+            'D' => NumberFormat::FORMAT_TEXT,
         ];
     }
 }
