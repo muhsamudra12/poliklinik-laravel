@@ -13,6 +13,17 @@
         </a>
     </div>
 
+    <div class="flex items-center gap-2 mb-4">
+        <a href="{{ route('admin.export.dokter.excel') }}"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition">
+            <i class="fas fa-file-excel"></i> Excel
+        </a>
+        <a href="{{ route('admin.export.dokter.pdf') }}"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+            <i class="fas fa-file-pdf"></i> PDF
+        </a>
+    </div>
+
     {{-- Card Table --}}
     <div class="card bg-base-100 shadow-md rounded-2 border">
         <div class="card-body p-0">
