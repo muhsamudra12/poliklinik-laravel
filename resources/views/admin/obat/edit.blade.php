@@ -38,7 +38,7 @@
                     @enderror
                 </div>
 
-                <div class="form-control mb-6">
+                <div class="form-control mb-5">
                     <label class="label pb-1">
                         <span class="text-sm font-semibold text-gray-700">Harga <span class="text-red-500">*</span></span>
                     </label>
@@ -46,6 +46,18 @@
                         placeholder="Masukkan harga..."
                         class="input input-bordered w-full rounded-lg text-sm @error('harga') input-error @enderror">
                     @error('harga')
+                    <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="form-control mb-6">
+                    <label class="label pb-1">
+                        <span class="text-sm font-semibold text-gray-700">Stok <span class="text-red-500">*</span></span>
+                    </label>
+                    <input type="number" name="stok" value="{{ old('stok', $obat->stok) }}"
+                        placeholder="Masukkan stok..."
+                        class="input input-bordered w-full rounded-lg text-sm @error('stok') input-error @enderror">
+                    @error('stok')
                     <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
                     @enderror
                 </div>

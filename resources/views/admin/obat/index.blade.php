@@ -23,6 +23,7 @@
                             <th class="px-6 py-4">Nama Obat</th>
                             <th class="px-6 py-4">Kemasan</th>
                             <th class="px-6 py-4">Harga</th>
+                            <th class="px-6 py-4">Stok</th>
                             <th class="px-6 py-4 text-right">Aksi</th>
                         </tr>
                     </thead>
@@ -32,6 +33,7 @@
                             <td class="px-6 py-4 font-semibold text-slate-800">{{ $obat->nama_obat }}</td>
                             <td class="px-6 py-4">{{ $obat->kemasan ?? '-' }}</td>
                             <td class="px-6 py-4">Rp {{ number_format($obat->harga, 0, ',', '.') }}</td>
+                            <td class="px-6 py-4">{{ $obat->stok }}</td>
                             <td class="px-6 py-4 text-right">
                                 <div class="inline-flex items-center gap-2">
                                     <a href="{{ route('obat.edit', $obat->id) }}"
@@ -52,7 +54,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="4" class="text-center py-16 text-slate-400">
+                            <td colspan="5" class="text-center py-16 text-slate-400">
                                 <i class="fas fa-inbox text-3xl mb-3 block"></i>
                                 Belum ada data obat
                             </td>

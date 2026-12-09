@@ -43,8 +43,8 @@ class AuthController extends Controller
             'nama' => 'required|string|max:255',
             'alamat' => 'required|string',
             'no_ktp' => 'required|numeric|unique:users,no_ktp',
-            'no_hp' => 'required|numeric',
             'email' => 'required|email|unique:users,email',
+            'no_hp' => 'required|numeric',
             'password' => 'required|min:6'
         ]);
 
