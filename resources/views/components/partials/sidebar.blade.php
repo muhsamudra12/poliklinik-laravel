@@ -50,6 +50,12 @@
 
         <div class="space-y-1">
 
+        <a href="{{ route('admin.profile') }}"
+            class="{{ $baseLink }} {{ request()->routeIs('admin.profile*') ? $active : $inactive }}">
+            <i class="fas fa-user-gear w-4 text-center"></i>
+            Profile
+        </a>
+
             <a href="{{ route('admin.dashboard') }}"
                 class="{{ $baseLink }} {{ request()->routeIs('admin.dashboard') ? $active : $inactive }}">
                 <i class="fas fa-gauge-high w-4 text-center"></i>
@@ -87,6 +93,11 @@
         </p>
 
         <div class="space-y-1">
+            <a href="{{ route('pasien.profile') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('pasien.profile*') ? $active : $inactive }}">
+                <i class="fas fa-user-gear w-4 text-center"></i>
+                Profile
+            </a>
 
             <a href="{{ route('pasien.dashboard') }}"
                 class="{{ $baseLink }} {{ request()->routeIs('pasien.dashboard') ? $active : $inactive }}">
@@ -117,6 +128,12 @@
         </p>
 
         <div class="space-y-1">
+
+        <a href="{{ route('dokter.profile') }}"
+            class="{{ $baseLink }} {{ request()->routeIs('dokter.profile*') ? $active : $inactive }}">
+            <i class="fas fa-user-gear w-4 text-center"></i>
+            Profile
+        </a>
 
             <a href="{{ route('dokter.dashboard') }}"
                 class="{{ $baseLink }} {{ request()->routeIs('dokter.dashboard') ? $active : $inactive }}">

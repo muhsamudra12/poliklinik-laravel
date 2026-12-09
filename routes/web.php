@@ -19,6 +19,9 @@ use App\Http\Controllers\Dokter\RiwayatPasienController;
 use App\Http\Controllers\Pasien\PoliController;
 use App\Http\Controllers\Pasien\RiwayatDaftarController;
 
+
+use App\Http\Controllers\ProfileController;
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -51,6 +54,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/export/pasien/pdf', [ExportController::class, 'pasienPdf'])->name('admin.export.pasien.pdf');
     Route::get('/export/obat/excel', [ExportController::class, 'obatExcel'])->name('admin.export.obat.excel');
     Route::get('/export/obat/pdf', [ExportController::class, 'obatPdf'])->name('admin.export.obat.pdf');
+
+    // ===== PROFILE =====
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('admin.profile');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('admin.profile.password');
 });
 
 // ================= DOKTER =================
@@ -70,6 +77,10 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () 
     // ===== RIWAYAT PASIEN =====
     Route::get('/riwayat-pasien', [RiwayatPasienController::class, 'index'])->name('riwayat-pasien.index');
     Route::get('/riwayat-pasien/{id}', [RiwayatPasienController::class, 'show'])->name('riwayat-pasien.show');
+
+    // ===== PROFILE =====
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('dokter.profile');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('dokter.profile.password');
 });
 
 // ================= PASIEN =================
@@ -85,4 +96,8 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () 
     // ===== RIWAYAT DAFTAR =====
     Route::get('/riwayat', [RiwayatDaftarController::class, 'index'])->name('pasien.riwayat.index');
     Route::get('/riwayat/{id}', [RiwayatDaftarController::class, 'show'])->name('pasien.riwayat.show');
+
+    // ===== PROFILE =====
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('pasien.profile');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('pasien.profile.password');
 });
